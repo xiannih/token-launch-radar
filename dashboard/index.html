@@ -3,98 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Launch Radar — which pre-token protocol is worth farming next</title>
+<title>Token Radar: pre-token protocols ranked by expected value</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<header class="top">
-  <div class="brand">
-    <div class="mark">◉</div>
-    <div>
-      <h1>Token Launch Radar</h1>
-      <p class="sub">Which pre-token protocol is worth farming next — and what to do about it.</p>
-    </div>
-  </div>
-  <div class="asof" id="asof">Snapshot loading…</div>
-</header>
-
-<section class="kpi" id="kpi" aria-label="Key figures"></section>
-
-<nav class="views" aria-label="Views">
-  <button data-view="board" class="active">Focused board</button>
-  <button data-view="appendix">Appendices</button>
-  <button data-view="method">Method</button>
-  <span class="hint">Click a row for its detail. Sort by clicking a column header.</span>
-</nav>
-
-<section class="controls" aria-label="Filters">
-  <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search">
-  <select id="fSection" aria-label="Section">
-    <option value="">All sections</option>
-    <option value="main">Main board only</option>
-    <option value="appendix-trading">Already trading</option>
-    <option value="appendix-excluded">Excluded products</option>
-    <option value="appendix-unpriced">Token, no market cap</option>
-  </select>
-  <select id="fCategory" aria-label="Category"><option value="">All categories</option></select>
-  <select id="fChain" aria-label="Chain"><option value="">All chains</option></select>
-  <select id="fVerdict" aria-label="Verdict">
-    <option value="">Any verdict</option>
-    <option value="worth">Worth farming</option>
-    <option value="marginal">Marginal</option>
-    <option value="low">Low</option>
-  </select>
-  <label class="check"><input id="fWatch" type="checkbox"> Watchlist only</label>
-  <button id="clearBtn">Clear</button>
-</section>
-
-<main>
-  <section id="boardView">
-    <div class="section-note">
-      <strong>Focused board — 198 protocols.</strong>
-      Only genuine launch candidates are ranked here: protocols that record no
-      token and are not a wrapped, staked or bridged product of one that trades.
-      The other 560 protocols are not deleted; they sit in the appendices below
-      with their reason stated, so all 758 protocols are accounted for.
-    </div>
-    <table id="board">
-      <thead><tr>
-        <th data-sort="rank">#</th><th data-sort="name">Protocol</th><th data-sort="category">Category</th>
-        <th data-sort="chain">Chain</th><th data-sort="tvl">TVL</th><th data-sort="odds">Launch odds</th>
-        <th data-sort="value">Implied value</th><th data-sort="band">80% range</th><th data-sort="verdict">Verdict</th>
-      </tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
-    <p class="count" id="count"></p>
-    <div class="chart-wrap">
-      <h2>Value against size</h2>
-      <p class="cap">Each dot is a pre-token protocol. The line is the fitted size model; rings are curator protocols whose TVL is nested and halved. Grey dots are protocols whose token already trades. Horizontal axis: TVL, log scale. Vertical axis: fitted market cap, log scale.</p>
-      <svg id="scatter" viewBox="0 0 640 360" role="img" aria-label="Scatter chart of fitted value against TVL"></svg>
-      <div class="bars" id="hist"></div>
-    </div>
-  </section>
-
-  <section id="detailView" hidden>
-    <button id="backBtn">← Back to the board</button>
-    <article id="detail"></article>
-  </section>
-
-  <section id="appendixView" hidden>
-    <h2>Appendices — every protocol accounted for</h2>
-    <p>Nothing is hidden to flatter the board. A protocol lands here for a stated reason, and its row still carries a farm plan.</p>
-    <div id="appendix"></div>
-  </section>
-
-  <section id="methodView" hidden>
-    <h2>Method — how the radar works</h2>
-    <div id="method"></div>
-  </section>
-</main>
-
-<footer>
-  <p>Implied value is this entry's own claim, never make.fun's. A protocol "records no token" when DefiLlama carries no token for it — that is a record, not proof it has none. Farm plans are planning numbers, not promises; a launch may never happen.</p>
-  <p id="footMeta"></p>
-</footer>
+<a class="skip" href="#board">Skip to the board</a>
+<main id="board" tabindex="-1" aria-busy="true"></main>
+<noscript><p>Token Radar needs JavaScript: the board is rendered from the snapshot data beside this page.</p></noscript>
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
